@@ -5,6 +5,8 @@ from database.dao import DAO
 class Model:
     def __init__(self):
         self.G = nx.Graph()
+        self._stazioni = DAO.get_stazioni()
+        self._tratte = DAO.get_tratte()
 
     def build_graph(self, year: int):
         """
@@ -13,14 +15,27 @@ class Model:
         Quindi il grafo avrà solo i nodi che appartengono almeno ad una tratta, non tutti quelli disponibili.
         :param year: anno limite fino al quale selezionare le tratte da includere.
         """
-        # TODO
+        self.G.clear()
+        for tratta in self._tratte.values():
+            if tratta.anno <= year:
+                if tratta.id_stazione1 not in self.G:
+                    self.G.add_node(tratta.id_stazione1)
+                if tratta.id_stazione2 not in self.G:
+                    self.G.add_node(tratta.id_stazione2)
+                self.G.add_edge(tratta.id_stazione1, tratta.id_stazione2)
+        return self.G
+
 
     def get_nodes(self):
         """
         Restituisce la lista delle stazioni presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
-        # TODO
+        lista_stazioni_presenti = []
+        for node in self.G.nodes():
+            lista_stazioni_presenti.append(node)
+        return lista_stazioni_presenti
+
 
     def get_num_neighbors(self, node):
         """
@@ -28,7 +43,8 @@ class Model:
         :param node: una stazione (cioè un nodo del grafo)
         :return: numero di vicini diretti del nodo indicato
         """
-        # TODO
+        #TODO
+
 
     def get_num_connected_components(self):
         """
