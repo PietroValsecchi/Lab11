@@ -15,3 +15,6 @@ class Tratta:
 
     def __str__(self):
         return f"{self.id_stazione1.nome} - {self.id_stazione2.nome}"
+
+    def __eq__(self, other):
+        return self.id == other.id

@@ -34,6 +34,7 @@ class Model:
         lista_stazioni_presenti = []
         for node in self.G.nodes():
             lista_stazioni_presenti.append(node)
+        lista_stazioni_presenti.sort(key=lambda x: x.id)
         return lista_stazioni_presenti
 
 
@@ -43,15 +44,15 @@ class Model:
         :param node: una stazione (cioè un nodo del grafo)
         :return: numero di vicini diretti del nodo indicato
         """
-        #TODO
-
+        return self.G.degree(node)
 
     def get_num_connected_components(self):
         """
         Restituisce il numero di componenti connesse del grafo.
         :return: numero di componenti connesse
         """
-        # TODO
+        return nx.number_connected_components(self.G)
+
 
     def get_reachable(self, start):
         """
@@ -70,4 +71,22 @@ class Model:
         return a
         """
 
-        # TODO
+        a = self.get_reachable_bfs_tree(start)
+        b = self.get_reachable_interative(start)
+        return a
+
+    def get_reachable_bfs_tree(self, start):
+        lista = list(nx.bfs_tree(self.G, start).nodes())[1:]
+        return lista
+
+
+
+
+    def get_reachable_interative(self, start):
+        pass
+
+
+
+
+
+
