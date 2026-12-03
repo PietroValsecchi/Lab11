@@ -74,7 +74,7 @@ class Model:
         a = self.get_reachable_bfs_tree(start)
         b = self.get_reachable_interative(start)
         c = self.get_reachable_recursive(start)
-        return c
+        return a
 
     def get_reachable_bfs_tree(self, start):
         lista = list(nx.bfs_tree(self.G, start).nodes())[1:]
