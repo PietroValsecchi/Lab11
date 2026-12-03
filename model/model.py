@@ -74,7 +74,7 @@ class Model:
         a = self.get_reachable_bfs_tree(start)
         b = self.get_reachable_interative(start)
         c = self.get_reachable_recursive(start)
-        return a
+        return c
 
     def get_reachable_bfs_tree(self, start):
         lista = list(nx.bfs_tree(self.G, start).nodes())[1:]
@@ -106,7 +106,7 @@ class Model:
         risultato = []
         def ricorsiva(nodo):
             visitati.add(nodo)
-            if nodo != start:
+            if nodo != start:  #può non essere messo se voglio tenere start nella lista
                 risultato.append(nodo)
             for vicino in self.G.neighbors(nodo):
                 if vicino not in visitati:
