@@ -73,17 +73,50 @@ class Model:
 
         a = self.get_reachable_bfs_tree(start)
         b = self.get_reachable_interative(start)
-        return a
+        c = self.get_reachable_recursive(start)
+        return c
 
     def get_reachable_bfs_tree(self, start):
         lista = list(nx.bfs_tree(self.G, start).nodes())[1:]
+        lista.sort(key=lambda x: x.id)
         return lista
 
 
-
-
     def get_reachable_interative(self, start):
-        pass
+        visitati = set()
+        lista_da_visitare = [start]
+        risultato = []
+
+        while lista_da_visitare:
+            nodo = lista_da_visitare.pop()
+            if nodo not in visitati:
+                visitati.add(nodo)
+                if nodo != start:
+                    risultato.append(nodo)
+                for vicino in self.G.neighbors(nodo):
+                    if vicino not in visitati:
+                        lista_da_visitare.append(vicino)
+        risultato.sort(key=lambda x: x.id)
+        return risultato
+
+
+
+    def get_reachable_recursive(self, start):
+        visitati = set()
+        risultato = []
+        def ricorsiva(nodo):
+            visitati.add(nodo)
+            if nodo != start:
+                risultato.append(nodo)
+            for vicino in self.G.neighbors(nodo):
+                if vicino not in visitati:
+                    ricorsiva(vicino)
+        ricorsiva(start)
+        risultato.sort(key=lambda x: x.id)
+        return risultato
+
+
+
 
 
 
